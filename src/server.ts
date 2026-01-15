@@ -1,15 +1,35 @@
-import dotenv from "dotenv";
-import app from "./app";
-import connectDB from "./app/config/db";
-// import connectDB from "./config/db";
+import app from './app';
+import { config } from './app/config/config';
+import { connectDB } from './app/config/db';
 
-dotenv.config();
+const PORT = config.port;
 
-// Database connection
-// connectDB();
+const startServer = async (): Promise<void> => {
+    try {
+        // Connect to MongoDB
+        await connectDB();
 
-const PORT = process.env.PORT || 5000;
+        // Start Express Server
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+            console.log(`Environment: ${config.nodeEnv}`);
+            console.log(`API Health: http://localhost:${PORT}/api/health`);
+        });
+    } catch (error) {
+        console.error('Failed to start server:', error);
+        process.exit(1);
+    }
+};
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+startServer();
+
+// Graceful Shutdown
+process.on('SIGTERM', () => {
+    console.log('SIGTERM signal received: closing HTTP server');
+    process.exit(0);
+});
+
+process.on('SIGINT', () => {
+    console.log('SIGINT signal received: closing HTTP server');
+    process.exit(0);
 });

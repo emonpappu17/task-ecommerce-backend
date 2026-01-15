@@ -1,14 +1,37 @@
-import express, { Application } from "express";
+import express, { Express, Request, Response } from 'express';
+import { config } from './app/config/config';
+import cors from 'cors';
 
-const app: Application = express();
+const app: Express = express();
 
-// Global middlewares
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+// Security Middleware
+// app.use(helmet());
+app.use(cors({ origin: config.cors.origin }));
 
-// Health check
-app.get("/", (req, res) => {
-  res.send("API is running 🚀");
+// Body Parser Middleware
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ limit: '10mb', extended: true }));
+
+// Health Check Route
+app.get('/api/health', (req: Request, res: Response) => {
+  res.status(200).json({
+    success: true,
+    message: 'API is running',
+    timestamp: new Date().toISOString(),
+  });
 });
+
+// API Routes
+
+// 404 Handler
+app.use((req: Request, res: Response) => {
+  res.status(404).json({
+    success: false,
+    message: 'Route not found',
+    path: req.originalUrl,
+  });
+});
+
+
 
 export default app;
