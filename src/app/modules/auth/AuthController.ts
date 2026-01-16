@@ -29,7 +29,29 @@ export class AuthController {
 
             res.status(201).json(response);
         }
-    )
+    );
+
+    login = asyncHandler(
+        async (
+            req: Request,
+            res: Response
+        ): Promise<void> => {
+            const { email, password } = req.body;
+
+            const { user, token } = await userService.login(email, password);
+
+            const response: IApiResponse<{
+                user: IUser;
+                token: string;
+            }> = {
+                success: true,
+                message: 'Login successful',
+                data: { user, token },
+            };
+
+            res.status(200).json(response);
+        }
+    );
 }
 
 export const authController = new AuthController();

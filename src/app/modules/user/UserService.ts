@@ -35,6 +35,36 @@ export class UserService {
             _id: user._id.toString(),
         } as unknown as IUser
     }
+
+    async login(email: string, password: string): Promise<{ user: IUser; token: string }> {
+        const user = await User.findOne({ email }).select('+password');
+        if (!user) {
+            throw new AppError(401, 'Invalid email or password');
+        }
+
+        const isPasswordValid = await authService.comparePassword(
+            password,
+            user.password
+        );
+        if (!isPasswordValid) {
+            throw new AppError(401, 'Invalid email or password');
+        }
+
+        const token = authService.generateToken({
+            userId: user._id.toString(),
+            email: user.email,
+            role: user.role,
+        });
+
+        const { password: _, ...userWithoutPassword } = user.toObject();
+        return {
+            user: {
+                ...userWithoutPassword,
+                _id: user._id.toString(),
+            } as unknown as IUser,
+            token,
+        };
+    }
 }
 
 export const userService = new UserService();
