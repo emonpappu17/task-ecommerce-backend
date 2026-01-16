@@ -21,6 +21,14 @@ export class AuthService {
             expiresIn: config.jwt.expire,
         } as jwt.SignOptions);
     }
+
+    verifyToken(token: string): IAuthPayload {
+        try {
+            return jwt.verify(token, config.jwt.secret) as IAuthPayload;
+        } catch (error) {
+            throw new Error('Invalid token');
+        }
+    }
 }
 
 export const authService = new AuthService();
