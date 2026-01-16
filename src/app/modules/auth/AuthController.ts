@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { asyncHandler } from "../../middlewares/errorHandler";
+import { userService } from '../user/UserService';
 
 
 export class AuthController {
@@ -10,7 +11,7 @@ export class AuthController {
         ): Promise<void> => {
             const { email, password, name } = req.body;
 
-            const user =await 
+            const user = await userService.register(email, password, name);
         }
     )
 }
