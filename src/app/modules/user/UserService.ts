@@ -5,7 +5,7 @@ export class UserService {
         const { email, password, name } = userData;
 
         if (!email, !password, !name) {
-            throw new 
+            throw new Error
         }
     }
 }

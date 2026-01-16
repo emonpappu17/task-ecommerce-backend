@@ -11,7 +11,7 @@ export class AuthController {
         ): Promise<void> => {
             const { email, password, name } = req.body;
 
-            const user = await userService.register(email, password, name);
+            const user = await userService.register({ email, password, name });
         }
     )
 }
