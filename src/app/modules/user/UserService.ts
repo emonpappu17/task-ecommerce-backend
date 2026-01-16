@@ -44,7 +44,7 @@ export class UserService {
 
         const isPasswordValid = await authService.comparePassword(
             password,
-            user.password
+            user.password as string
         );
         if (!isPasswordValid) {
             throw new AppError(401, 'Invalid email or password');
@@ -64,6 +64,14 @@ export class UserService {
             } as unknown as IUser,
             token,
         };
+    }
+
+    async getUserById(userId: string): Promise<IUser> {
+        const user = await User.findById(userId);
+        if (!user) {
+            throw new AppError(401, 'User not found');
+        }
+        return user.toObject() as IUser;
     }
 }
 

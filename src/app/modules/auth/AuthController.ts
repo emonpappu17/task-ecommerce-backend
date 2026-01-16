@@ -3,6 +3,7 @@ import { asyncHandler } from "../../middlewares/errorHandler";
 import { userService } from '../user/UserService';
 import { authService } from './AuthService';
 import { IApiResponse, IUser } from '../../interfaces';
+import { AuthRequest } from '../../middlewares/auth';
 
 
 export class AuthController {
@@ -47,6 +48,23 @@ export class AuthController {
                 success: true,
                 message: 'Login successful',
                 data: { user, token },
+            };
+
+            res.status(200).json(response);
+        }
+    );
+
+    getProfile = asyncHandler(
+        async (
+            req: AuthRequest,
+            res: Response
+        ): Promise<void> => {
+            const user = await userService.getUserById(req.user!.userId);
+
+            const response: IApiResponse<IUser> = {
+                success: true,
+                message: 'Profile retrieved successfully',
+                data: user,
             };
 
             res.status(200).json(response);
