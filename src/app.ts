@@ -1,6 +1,7 @@
 import express, { Express, Request, Response } from 'express';
 import { config } from './app/config/config';
 import cors from 'cors';
+import { errorHandler } from './app/middlewares/errorHandler';
 
 const app: Express = express();
 
@@ -32,6 +33,7 @@ app.use((req: Request, res: Response) => {
   });
 });
 
+app.use(errorHandler)
 
 
 export default app;
