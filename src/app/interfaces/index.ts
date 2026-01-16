@@ -14,3 +14,16 @@ export interface IUser {
     createdAt?: Date;
     updatedAt?: Date;
 }
+
+export interface IAuthPayload {
+    userId: string;
+    email: string;
+    role: string;
+}
+
+export interface IApiResponse<T> {
+    success: boolean;
+    message: string;
+    data?: T;
+    error?: string;
+}

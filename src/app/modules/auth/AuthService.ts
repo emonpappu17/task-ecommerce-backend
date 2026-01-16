@@ -1,4 +1,7 @@
 import bcrypt from 'bcryptjs';
+import { IAuthPayload } from '../../interfaces';
+import jwt from 'jsonwebtoken';
+import { config } from '../../config/config';
 
 export class AuthService {
     async hashPassword(password: string): Promise<string> {
@@ -11,6 +14,12 @@ export class AuthService {
         hashedPassword: string
     ): Promise<boolean> {
         return bcrypt.compare(password, hashedPassword);
+    }
+
+    generateToken(payload: IAuthPayload): string {
+        return jwt.sign(payload, config.jwt.secret as string, {
+            expiresIn: config.jwt.expire,
+        } as jwt.SignOptions);
     }
 }
 

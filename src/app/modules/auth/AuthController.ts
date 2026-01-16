@@ -1,6 +1,8 @@
 import { Request, Response } from 'express';
 import { asyncHandler } from "../../middlewares/errorHandler";
 import { userService } from '../user/UserService';
+import { authService } from './AuthService';
+import { IApiResponse, IUser } from '../../interfaces';
 
 
 export class AuthController {
@@ -12,6 +14,22 @@ export class AuthController {
             const { email, password, name } = req.body;
 
             const user = await userService.register({ email, password, name });
+
+            const token = authService.generateToken({
+                userId: (user as any)._id?.toString() || '',
+                email: user.email,
+                role: user.role,
+            })
+
+            const response: IApiResponse<{ user: IUser; token: string }> = {
+                success: true,
+                message: 'User registered successfully',
+                data: { user, token },
+            };
+
+            res.status(201).json(response);
         }
     )
 }
+
+export const authController = new AuthController();
