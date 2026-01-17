@@ -1,0 +1,53 @@
+import { IOrder } from "../../interfaces";
+import { AppError } from "../../utils/errors";
+import { Product } from "../product/ProductModel";
+import { Order } from "./OrderModel";
+
+export class OrderService {
+    async createOrder(
+        userId: string,
+        items: Array<{ productId: string; quantity: number }>
+    ): Promise<IOrder> {
+        if (!items || items.length === 0) {
+            throw new AppError(400, 'Order must contain at least one item');
+        }
+
+        let totalAmount = 0;
+        const orderItems = [];
+
+        for (const item of items) {
+            const product = await Product.findById(item.productId);
+            if (!product) {
+                throw new AppError(404, `Product ${item.productId} not found`);
+            }
+
+            if (product.stock < item.quantity) {
+                throw new AppError(400,
+                    `Insufficient stock for product: ${product.name}`
+                );
+            }
+
+            totalAmount += product.price * item.quantity;
+            orderItems.push({
+                product: product._id,
+                quantity: item.quantity,
+                price: product.price,
+            });
+
+            await Product.findByIdAndUpdate(product._id, {
+                stock: product.stock - item.quantity,
+            });
+        }
+
+        const order = new Order({
+            user: userId,
+            items: orderItems,
+            totalAmount,
+        });
+
+        await order.save();
+        return (await order.populate('user items.product')).toObject() as IOrder;
+    }
+}
+
+export const orderService = new OrderService;

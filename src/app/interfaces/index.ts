@@ -1,3 +1,5 @@
+import { Types } from "mongoose";
+
 export interface IUser {
     _id?: string;
     name: string;
@@ -26,6 +28,30 @@ export interface IProduct {
     sku?: string;
     stripePriceId?: string;
     isActive: boolean;
+    createdAt?: Date;
+    updatedAt?: Date;
+}
+
+export interface IOrder {
+    _id?: string;
+    user: Types.ObjectId;
+    items: Array<{
+        product: string;
+        quantity: number;
+        price: number;
+    }>;
+    totalAmount: number;
+    status: 'pending' | 'paid' | 'failed' | 'cancelled' | 'delivered';
+    paymentIntentId?: string;
+    paymentMethod: 'stripe' | 'other';
+    paymentStatus: 'pending' | 'processing' | 'succeeded' | 'failed';
+    shippingAddress?: {
+        address: string;
+        city: string;
+        country: string;
+        zipCode: string;
+    };
+    notes?: string;
     createdAt?: Date;
     updatedAt?: Date;
 }
