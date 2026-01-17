@@ -19,4 +19,17 @@ router.post('/', authMiddleware('user'), orderController.create);
  */
 router.get('/user/my-orders', authMiddleware(), orderController.getUserOrders);
 
+/**
+ * @route   POST /api/orders/payment/initiate
+ * @desc    Initiate payment for an order
+ * @body    { orderId }
+ * @access  Private
+ */
+router.post(
+    '/payment/initiate',
+    authMiddleware(),
+    orderController.initiatePayment
+);
+
+
 export default router;

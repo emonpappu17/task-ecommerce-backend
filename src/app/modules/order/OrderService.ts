@@ -1,5 +1,6 @@
 import { IOrder } from "../../interfaces";
 import { AppError } from "../../utils/errors";
+import { paymentService } from "../payment/PaymentService";
 import { Product } from "../product/ProductModel";
 import { Order } from "./OrderModel";
 
@@ -54,6 +55,20 @@ export class OrderService {
             'items.product'
         );
         return orders.map((order) => order.toObject() as IOrder);
+    }
+
+    async initiatePayment(orderId: string): Promise<string> {
+        const order = await Order.findById(orderId);
+        if (!order) {
+            throw new AppError(404, 'Order not found');
+        }
+
+        if (order.paymentStatus !== 'pending') {
+            throw new AppError(400, 'Order payment already processed');
+        }
+
+        const clientSecret = await paymentService.createPaymentIntent(orderId);
+        return clientSecret;
     }
 }
 

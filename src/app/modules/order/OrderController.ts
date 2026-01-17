@@ -39,6 +39,24 @@ export class OrderController {
             res.status(200).json(response);
         }
     );
+
+    initiatePayment = asyncHandler(
+        async (
+            req: AuthRequest,
+            res: Response
+        ): Promise<void> => {
+            const { orderId } = req.body;
+            const clientSecret = await orderService.initiatePayment(orderId);
+
+            const response: IApiResponse<{ clientSecret: string }> = {
+                success: true,
+                message: 'Payment initiated successfully',
+                data: { clientSecret },
+            };
+
+            res.status(200).json(response);
+        }
+    );
 }
 
 export const orderController = new OrderController;
