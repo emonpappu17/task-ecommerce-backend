@@ -9,6 +9,15 @@ export class ProductService {
         // return products.map((product) => product.toObject() as IProduct);
     }
 
+    async getProductById(productId: string): Promise<IProduct> {
+        const product = await Product.findById(productId);
+        if (!product) {
+            throw new AppError(400, 'Product not found');
+        }
+        return product as IProduct;
+        // return product.toObject() as IProduct;
+    }
+
     async createProduct(productData: Partial<IProduct>): Promise<IProduct> {
         const { name, description, price, stock } = productData;
 

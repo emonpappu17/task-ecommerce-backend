@@ -22,6 +22,24 @@ export class ProductController {
         }
     );
 
+    getById = asyncHandler(
+        async (
+            req: Request,
+            res: Response
+        ): Promise<void> => {
+            const { id } = req.params;
+            const product = await productService.getProductById(id as string);
+
+            const response: IApiResponse<IProduct> = {
+                success: true,
+                message: 'Product retrieved successfully',
+                data: product,
+            };
+
+            res.status(200).json(response);
+        }
+    );
+
     create = asyncHandler(
         async (
             req: AuthRequest,

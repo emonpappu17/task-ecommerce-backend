@@ -12,6 +12,13 @@ const router = Router();
 router.get('/', productController.getAll);
 
 /**
+ * @route   GET /api/products/:id
+ * @desc    Get product by ID
+ * @access  Public
+ */
+router.get('/:id', productController.getById);
+
+/**
  * @route   POST /api/products
  * @desc    Create a new product
  * @body    { name, description, price, category, stock, image, sku }
