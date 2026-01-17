@@ -1,6 +1,7 @@
 import Stripe from "stripe";
 import { config } from "../../config/config";
 import { Order } from "../order/OrderModel";
+import { User } from "../user/UserModel";
 
 export class PaymentService {
     private stripe: Stripe;
@@ -32,6 +33,38 @@ export class PaymentService {
         });
 
         return paymentIntent.client_secret || '';
+    }
+
+    async createCheckoutSession(items: any[], userId: string): Promise<string> {
+        const user = await User.findById(userId);
+        if (!user) {
+            throw new Error('User not found');
+        }
+
+        const lineItems = items.map((item) => ({
+            price_data: {
+                currency: 'usd',
+                product_data: {
+                    name: item.name,
+                    images: [item.image],
+                },
+                unit_amount: Math.round(item.price * 100),
+            },
+            quantity: item.quantity,
+        }));
+
+        const session = await this.stripe.checkout.sessions.create({
+            customer_email: user.email,
+            line_items: lineItems,
+            mode: 'payment',
+            success_url: 'http://localhost:3000/order/success?session_id={CHECKOUT_SESSION_ID}',
+            cancel_url: 'http://localhost:3000/order/cancel',
+            metadata: {
+                userId: userId,
+            },
+        });
+
+        return session.url || '';
     }
 }
 

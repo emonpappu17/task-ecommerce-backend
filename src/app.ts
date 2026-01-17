@@ -5,6 +5,7 @@ import { errorHandler } from './app/middlewares/errorHandler';
 import authRoutes from './app/modules/auth/AuthRoute';
 import productRoutes from './app/modules/product/ProductRoute';
 import orderRoutes from './app/modules/order/OrderRoute';
+import paymentRoutes from './app/modules/payment/PaymentRoute';
 
 const app: Express = express();
 
@@ -29,6 +30,7 @@ app.get('/api/health', (req: Request, res: Response) => {
 app.use('/api/auth', authRoutes)
 app.use('/api/products', productRoutes)
 app.use('/api/orders', orderRoutes)
+app.use('/api/payment', paymentRoutes);
 
 // 404 Handler
 app.use((req: Request, res: Response) => {

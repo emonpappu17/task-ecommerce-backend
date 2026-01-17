@@ -1,0 +1,21 @@
+import { Router, Request, Response } from 'express';
+import { paymentController } from './PaymentController';
+import { authMiddleware } from '../../middlewares/auth';
+
+const router = Router();
+
+router.post('/checkout', authMiddleware(), paymentController.createCheckoutSession);
+
+/**
+ * @route   GET /api/payment/health
+ * @desc    Health check for payment service
+ * @access  Public
+ */
+router.get('/health', (req: Request, res: Response) => {
+    res.status(200).json({
+        success: true,
+        message: 'Payment service is running',
+    });
+});
+
+export default router;
