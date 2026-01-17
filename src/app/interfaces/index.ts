@@ -15,6 +15,21 @@ export interface IUser {
     updatedAt?: Date;
 }
 
+export interface IProduct {
+    _id?: string;
+    name: string;
+    description: string;
+    price: number;
+    image?: string;
+    category: string;
+    stock: number;
+    sku?: string;
+    stripePriceId?: string;
+    isActive: boolean;
+    createdAt?: Date;
+    updatedAt?: Date;
+}
+
 export interface IAuthPayload {
     userId: string;
     email: string;

@@ -3,6 +3,7 @@ import { config } from './app/config/config';
 import cors from 'cors';
 import { errorHandler } from './app/middlewares/errorHandler';
 import authRoutes from './app/modules/auth/AuthRoute';
+import productRoutes from './app/modules/product/ProductRoute';
 
 const app: Express = express();
 
@@ -25,6 +26,7 @@ app.get('/api/health', (req: Request, res: Response) => {
 
 // API Routes
 app.use('/api/auth', authRoutes)
+app.use('/api/products', productRoutes)
 
 // 404 Handler
 app.use((req: Request, res: Response) => {
@@ -35,6 +37,7 @@ app.use((req: Request, res: Response) => {
   });
 });
 
+// Global error handler
 app.use(errorHandler)
 
 

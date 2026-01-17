@@ -1,0 +1,17 @@
+import { Router } from 'express';
+import { authMiddleware } from '../../middlewares/auth';
+import { productController } from './ProductController';
+
+const router = Router();
+
+/**
+ * @route   POST /api/products
+ * @desc    Create a new product
+ * @body    { name, description, price, category, stock, image, sku }
+ * @access  Private (Admin)
+ */
+router.post('/', authMiddleware('user', 'admin'), productController.create);
+
+
+
+export default router;
