@@ -6,12 +6,25 @@ import authRoutes from './app/modules/auth/AuthRoute';
 import productRoutes from './app/modules/product/ProductRoute';
 import orderRoutes from './app/modules/order/OrderRoute';
 import paymentRoutes from './app/modules/payment/PaymentRoute';
+import { paymentController } from './app/modules/payment/PaymentController';
 
 const app: Express = express();
 
 // Security Middleware
 // app.use(helmet());
 app.use(cors({ origin: config.cors.origin }));
+
+/**
+ * @route   POST /api/payment/webhook
+ * @desc    Handle Stripe webhook events
+ * @access  Public (Webhook signature required)
+ */
+app.use(
+  '/api/payment/webhook',
+  express.raw({ type: 'application/json' }),
+  paymentController.handleWebhook
+);
+
 
 // Body Parser Middleware
 app.use(express.json({ limit: '10mb' }));

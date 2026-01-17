@@ -27,7 +27,7 @@ export class ProductService {
 
         const product = new Product(productData);
         await product.save();
-        console.log(product);
+        // console.log(product);
         return product.toObject() as IProduct;
     }
 }

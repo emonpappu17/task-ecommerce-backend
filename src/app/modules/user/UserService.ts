@@ -29,7 +29,7 @@ export class UserService {
         await user.save();
 
         const { password: _, ...userWithoutPassword } = user.toObject();
-        console.log(userWithoutPassword);
+        // console.log(userWithoutPassword);
         return {
             ...userWithoutPassword,
             _id: user._id.toString(),

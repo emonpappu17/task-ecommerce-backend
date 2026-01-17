@@ -5,6 +5,31 @@ import { paymentService } from "./PaymentService";
 import { AuthRequest } from "../../middlewares/auth";
 
 export class PaymentController {
+    handleWebhook = asyncHandler(
+        async (
+            req: Request,
+            res: Response
+        ): Promise<void> => {
+            const signature = req.headers['stripe-signature'] as string;
+            const body = req.body;
+
+            const event = await paymentService.verifyWebhookSignature(
+                body,
+                // JSON.stringify(body),
+                signature
+            );
+
+            await paymentService.handleWebhookEvent(event);
+
+            const response: IApiResponse<null> = {
+                success: true,
+                message: 'Webhook processed successfully',
+            };
+
+            res.status(200).json(response);
+        }
+    );
+
     createCheckoutSession = asyncHandler(
         async (
             req: AuthRequest,
