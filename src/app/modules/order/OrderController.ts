@@ -22,6 +22,23 @@ export class OrderController {
             res.status(201).json(response);
         }
     );
+
+    getUserOrders = asyncHandler(
+        async (
+            req: AuthRequest,
+            res: Response
+        ): Promise<void> => {
+            const orders = await orderService.getUserOrders(req.user!.userId);
+
+            const response: IApiResponse<IOrder[]> = {
+                success: true,
+                message: 'Orders retrieved successfully',
+                data: orders,
+            };
+
+            res.status(200).json(response);
+        }
+    );
 }
 
 export const orderController = new OrderController;

@@ -12,4 +12,11 @@ const router = Router();
  */
 router.post('/', authMiddleware('user'), orderController.create);
 
+/**
+ * @route   GET /api/orders/user/my-orders
+ * @desc    Get logged-in user's orders
+ * @access  Private
+ */
+router.get('/user/my-orders', authMiddleware(), orderController.getUserOrders);
+
 export default router;

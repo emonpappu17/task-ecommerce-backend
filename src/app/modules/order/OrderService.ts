@@ -48,6 +48,13 @@ export class OrderService {
         await order.save();
         return (await order.populate('user items.product')).toObject() as IOrder;
     }
+
+    async getUserOrders(userId: string): Promise<IOrder[]> {
+        const orders = await Order.find({ user: userId }).populate(
+            'items.product'
+        );
+        return orders.map((order) => order.toObject() as IOrder);
+    }
 }
 
 export const orderService = new OrderService;
