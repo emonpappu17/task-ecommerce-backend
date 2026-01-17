@@ -5,6 +5,13 @@ import { productController } from './ProductController';
 const router = Router();
 
 /**
+ * @route   GET /api/products
+ * @desc    Get all products
+ * @access  Public
+ */
+router.get('/', productController.getAll);
+
+/**
  * @route   POST /api/products
  * @desc    Create a new product
  * @body    { name, description, price, category, stock, image, sku }

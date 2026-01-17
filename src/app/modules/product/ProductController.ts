@@ -5,6 +5,23 @@ import { asyncHandler } from "../../middlewares/errorHandler";
 import { productService } from "./ProductService";
 
 export class ProductController {
+    getAll = asyncHandler(
+        async (
+            req: Request,
+            res: Response
+        ): Promise<void> => {
+            const products = await productService.getAllProducts();
+
+            const response: IApiResponse<IProduct[]> = {
+                success: true,
+                message: 'Products retrieved successfully',
+                data: products,
+            };
+
+            res.status(200).json(response);
+        }
+    );
+
     create = asyncHandler(
         async (
             req: AuthRequest,

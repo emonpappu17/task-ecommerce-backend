@@ -3,6 +3,12 @@ import { AppError } from "../../utils/errors";
 import { Product } from "./ProductModel";
 
 export class ProductService {
+    async getAllProducts(): Promise<IProduct[]> {
+        const products = await Product.find({ isActive: true });
+        return products
+        // return products.map((product) => product.toObject() as IProduct);
+    }
+
     async createProduct(productData: Partial<IProduct>): Promise<IProduct> {
         const { name, description, price, stock } = productData;
 
