@@ -48,6 +48,18 @@ export class ProductService {
         return product.toObject() as IProduct;
     }
 
+    async deleteProduct(productId: string): Promise<void> {
+        const product = await Product.findByIdAndUpdate(
+            productId,
+            { isActive: false },
+            { new: true }
+        );
+
+        if (!product) {
+            throw new AppError(404, 'Product not found');
+        }
+    }
+
     async getProductsByCategory(category: string): Promise<IProduct[]> {
         const products = await Product.find({ category, isActive: true });
         return products.map((product) => product.toObject() as IProduct);

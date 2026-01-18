@@ -75,6 +75,23 @@ export class ProductController {
         }
     );
 
+    delete = asyncHandler(
+        async (
+            req: AuthRequest,
+            res: Response
+        ): Promise<void> => {
+            const { id } = req.params;
+            await productService.deleteProduct(id as string);
+
+            const response: IApiResponse<null> = {
+                success: true,
+                message: 'Product deleted successfully',
+            };
+
+            res.status(200).json(response);
+        }
+    );
+
     getByCategory = asyncHandler(
         async (
             req: Request,

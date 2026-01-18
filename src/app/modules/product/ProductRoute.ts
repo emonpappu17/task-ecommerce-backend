@@ -41,6 +41,14 @@ router.post('/', authMiddleware('user', 'admin'), productController.create);
  */
 router.put('/:id', authMiddleware('user', 'admin'), productController.update);
 
+/**
+ * @route   DELETE /api/products/:id
+ * @desc    Delete product
+ * @access  Private (Admin)
+ */
+router.delete('/:id', authMiddleware('user', 'admin'), productController.delete);
+
+
 
 
 export default router;
