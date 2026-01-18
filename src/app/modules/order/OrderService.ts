@@ -50,6 +50,16 @@ export class OrderService {
         return (await order.populate('user items.product')).toObject() as IOrder;
     }
 
+    async getOrderById(orderId: string): Promise<IOrder> {
+        const order = await Order.findById(orderId).populate(
+            'user items.product'
+        );
+        if (!order) {
+            throw new AppError(404, 'Order not found');
+        }
+        return order.toObject() as IOrder;
+    }
+
     async getUserOrders(userId: string): Promise<IOrder[]> {
         const orders = await Order.find({ user: userId }).populate(
             'items.product'

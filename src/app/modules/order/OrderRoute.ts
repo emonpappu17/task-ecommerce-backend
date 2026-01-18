@@ -13,6 +13,13 @@ const router = Router();
 router.post('/', authMiddleware('user'), orderController.create);
 
 /**
+ * @route   GET /api/orders/:id
+ * @desc    Get order by ID
+ * @access  Private
+ */
+router.get('/:id', authMiddleware(), orderController.getById);
+
+/**
  * @route   GET /api/orders/user/my-orders
  * @desc    Get logged-in user's orders
  * @access  Private
