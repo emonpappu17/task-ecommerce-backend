@@ -32,6 +32,18 @@ router.post(
 );
 
 /**
+ * @route   PUT /api/orders/:id/status
+ * @desc    Update order status
+ * @body    { status }
+ * @access  Private (Admin)
+ */
+router.put(
+    '/:id/status',
+    authMiddleware('user', 'admin'),
+    orderController.updateStatus
+);
+
+/**
  * @route   PUT /api/orders/:id/cancel
  * @desc    Cancel order
  * @access  Private

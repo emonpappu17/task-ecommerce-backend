@@ -58,6 +58,25 @@ export class OrderController {
         }
     );
 
+    updateStatus = asyncHandler(
+        async (
+            req: AuthRequest,
+            res: Response
+        ): Promise<void> => {
+            const { id } = req.params;
+            const { status } = req.body;
+            const order = await orderService.updateOrderStatus(id as string, status);
+
+            const response: IApiResponse<IOrder> = {
+                success: true,
+                message: 'Order status updated successfully',
+                data: order,
+            };
+
+            res.status(200).json(response);
+        }
+    );
+
     cancel = asyncHandler(
         async (
             req: AuthRequest,

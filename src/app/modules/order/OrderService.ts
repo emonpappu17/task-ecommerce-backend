@@ -71,6 +71,23 @@ export class OrderService {
         return clientSecret;
     }
 
+    async updateOrderStatus(
+        orderId: string,
+        status: string
+    ): Promise<IOrder> {
+        const order = await Order.findByIdAndUpdate(
+            orderId,
+            { status },
+            { new: true }
+        ).populate('user items.product');
+
+        if (!order) {
+            throw new AppError(404, 'Order not found');
+        }
+
+        return order.toObject() as IOrder;
+    }
+
     async cancelOrder(orderId: string): Promise<IOrder> {
         const order = await Order.findById(orderId);
         if (!order) {
