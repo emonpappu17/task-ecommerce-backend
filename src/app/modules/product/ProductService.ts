@@ -30,6 +30,11 @@ export class ProductService {
         // console.log(product);
         return product.toObject() as IProduct;
     }
+
+    async getProductsByCategory(category: string): Promise<IProduct[]> {
+        const products = await Product.find({ category, isActive: true });
+        return products.map((product) => product.toObject() as IProduct);
+    }
 }
 
 export const productService = new ProductService();

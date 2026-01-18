@@ -19,6 +19,13 @@ router.get('/', productController.getAll);
 router.get('/:id', productController.getById);
 
 /**
+ * @route   GET /api/products/category/:category
+ * @desc    Get products by category
+ * @access  Public
+ */
+router.get('/category/:category', productController.getByCategory);
+
+/**
  * @route   POST /api/products
  * @desc    Create a new product
  * @body    { name, description, price, category, stock, image, sku }

@@ -56,6 +56,24 @@ export class ProductController {
             res.status(201).json(response);
         }
     );
+
+    getByCategory = asyncHandler(
+        async (
+            req: Request,
+            res: Response
+        ): Promise<void> => {
+            const { category } = req.params;
+            const products = await productService.getProductsByCategory(category as string);
+
+            const response: IApiResponse<IProduct[]> = {
+                success: true,
+                message: 'Products retrieved successfully',
+                data: products,
+            };
+
+            res.status(200).json(response);
+        }
+    );
 }
 
 
