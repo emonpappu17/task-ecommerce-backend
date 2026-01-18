@@ -57,6 +57,11 @@ export class OrderService {
         return orders.map((order) => order.toObject() as IOrder);
     }
 
+    async getAllOrders(): Promise<IOrder[]> {
+        const orders = await Order.find().populate('user items.product');
+        return orders.map((order) => order.toObject() as IOrder);
+    }
+
     async initiatePayment(orderId: string): Promise<string> {
         const order = await Order.findById(orderId);
         if (!order) {

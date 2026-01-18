@@ -19,6 +19,14 @@ router.post('/', authMiddleware('user'), orderController.create);
  */
 router.get('/user/my-orders', authMiddleware(), orderController.getUserOrders);
 
+
+/**
+ * @route   GET /api/orders
+ * @desc    Get all orders (admin only)
+ * @access  Private (Admin)
+ */
+router.get('/', authMiddleware('user', 'admin'), orderController.getAll);
+
 /**
  * @route   POST /api/orders/payment/initiate
  * @desc    Initiate payment for an order

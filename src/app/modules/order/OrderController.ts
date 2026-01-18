@@ -40,6 +40,23 @@ export class OrderController {
         }
     );
 
+    getAll = asyncHandler(
+        async (
+            req: AuthRequest,
+            res: Response
+        ): Promise<void> => {
+            const orders = await orderService.getAllOrders();
+
+            const response: IApiResponse<IOrder[]> = {
+                success: true,
+                message: 'Orders retrieved successfully',
+                data: orders,
+            };
+
+            res.status(200).json(response);
+        }
+    );
+
     initiatePayment = asyncHandler(
         async (
             req: AuthRequest,
