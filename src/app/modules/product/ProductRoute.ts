@@ -33,6 +33,14 @@ router.get('/category/:category', productController.getByCategory);
  */
 router.post('/', authMiddleware('user', 'admin'), productController.create);
 
+/**
+ * @route   PUT /api/products/:id
+ * @desc    Update product
+ * @body    { name, description, price, category, stock, image }
+ * @access  Private (Admin)
+ */
+router.put('/:id', authMiddleware('user', 'admin'), productController.update);
+
 
 
 export default router;

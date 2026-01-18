@@ -57,6 +57,24 @@ export class ProductController {
         }
     );
 
+    update = asyncHandler(
+        async (
+            req: AuthRequest,
+            res: Response
+        ): Promise<void> => {
+            const { id } = req.params;
+            const product = await productService.updateProduct(id as string, req.body);
+
+            const response: IApiResponse<IProduct> = {
+                success: true,
+                message: 'Product updated successfully',
+                data: product,
+            };
+
+            res.status(200).json(response);
+        }
+    );
+
     getByCategory = asyncHandler(
         async (
             req: Request,
