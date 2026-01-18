@@ -27,4 +27,12 @@ router.post('/login', authController.login);
 
 router.get('/profile', authMiddleware(), authController.getProfile);
 
+/**
+ * @route   PUT /api/auth/profile
+ * @desc    Update logged-in user profile
+ * @body    { name, phone, address, city, country, zipCode }
+ * @access  Private
+ */
+router.put('/profile', authMiddleware(), authController.updateProfile);
+
 export default router;

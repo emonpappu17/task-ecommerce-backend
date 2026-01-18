@@ -73,6 +73,23 @@ export class UserService {
         }
         return user.toObject() as IUser;
     }
+
+    async updateUser(userId: string, updateData: Partial<IUser>): Promise<IUser> {
+        const { password, ...safeData } = updateData;
+
+        const user = await User.findByIdAndUpdate(
+            userId,
+            safeData,
+            { new: true, runValidators: true }
+        );
+
+        if (!user) {
+            throw new AppError(401, 'User not found');
+        }
+
+        return user.toObject() as IUser;
+    }
+
 }
 
 export const userService = new UserService();

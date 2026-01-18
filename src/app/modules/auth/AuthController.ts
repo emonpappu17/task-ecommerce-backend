@@ -70,6 +70,26 @@ export class AuthController {
             res.status(200).json(response);
         }
     );
+
+    updateProfile = asyncHandler(
+        async (
+            req: AuthRequest,
+            res: Response
+        ): Promise<void> => {
+            const updatedUser = await userService.updateUser(
+                req.user!.userId,
+                req.body
+            );
+
+            const response: IApiResponse<IUser> = {
+                success: true,
+                message: 'Profile updated successfully',
+                data: updatedUser,
+            };
+
+            res.status(200).json(response);
+        }
+    );
 }
 
 export const authController = new AuthController();

@@ -49,6 +49,4 @@ router.put('/:id', authMiddleware('user', 'admin'), productController.update);
 router.delete('/:id', authMiddleware('user', 'admin'), productController.delete);
 
 
-
-
 export default router;
