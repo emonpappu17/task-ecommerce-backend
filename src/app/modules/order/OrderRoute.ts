@@ -31,5 +31,11 @@ router.post(
     orderController.initiatePayment
 );
 
+/**
+ * @route   PUT /api/orders/:id/cancel
+ * @desc    Cancel order
+ * @access  Private
+ */
+router.put('/:id/cancel', authMiddleware(), orderController.cancel);
 
 export default router;

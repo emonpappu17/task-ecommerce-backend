@@ -57,6 +57,24 @@ export class OrderController {
             res.status(200).json(response);
         }
     );
+
+    cancel = asyncHandler(
+        async (
+            req: AuthRequest,
+            res: Response
+        ): Promise<void> => {
+            const { id } = req.params;
+            const order = await orderService.cancelOrder(id as string);
+
+            const response: IApiResponse<IOrder> = {
+                success: true,
+                message: 'Order cancelled successfully',
+                data: order,
+            };
+
+            res.status(200).json(response);
+        }
+    );
 }
 
 export const orderController = new OrderController;

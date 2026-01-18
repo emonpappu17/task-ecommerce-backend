@@ -128,8 +128,6 @@ export class PaymentService {
             console.log(`Checkout completed for user: ${userId}`);
         }
     }
-
-
 }
 
 export const paymentService = new PaymentService();

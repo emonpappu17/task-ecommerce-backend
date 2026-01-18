@@ -70,6 +70,31 @@ export class OrderService {
         const clientSecret = await paymentService.createPaymentIntent(orderId);
         return clientSecret;
     }
+
+    async cancelOrder(orderId: string): Promise<IOrder> {
+        const order = await Order.findById(orderId);
+        if (!order) {
+            throw new AppError(404, 'Order not found');
+        }
+
+        if (order.status === 'paid' || order.status === 'delivered') {
+            throw new AppError(400, 'Cannot cancel a paid or delivered order');
+        }
+
+        order.status = 'cancelled';
+        await order.save();
+
+        // Restore stock
+        for (const item of order.items) {
+            const product = await Product.findById(item.product);
+            if (product) {
+                product.stock += item.quantity;
+                await product.save();
+            }
+        }
+
+        return (await order.populate('user items.product')).toObject() as IOrder;
+    }
 }
 
 export const orderService = new OrderService;
