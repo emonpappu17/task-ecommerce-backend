@@ -10,6 +10,11 @@ export const config = {
   mongodb: {
     uri: process.env.MONGODB_URI || 'mongodb://localhost:27017/ecommerce-api',
   },
+  admin: {
+    name: process.env.ADMIN_NAME || 'Super Admin',
+    email: process.env.ADMIN_EMAIL || 'admin@example.com',
+    password: process.env.ADMIN_PASSWORD || 'Admin@123',
+  },
   jwt: {
     secret: process.env.JWT_SECRET || 'your_super_secret_jwt_key',
     expire: process.env.JWT_EXPIRE || '7d',

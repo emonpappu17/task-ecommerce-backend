@@ -1,6 +1,7 @@
 import app from './app';
 import { config } from './app/config/config';
 import { connectDB } from './app/config/db';
+import { seedAdmin } from './app/utils/seedAdmin';
 
 const PORT = config.port;
 
@@ -8,6 +9,8 @@ const startServer = async (): Promise<void> => {
     try {
         // Connect to MongoDB
         await connectDB();
+
+        await seedAdmin();
 
         // Start Express Server
         app.listen(PORT, () => {
