@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import { authMiddleware } from '../../middlewares/auth';
 import { productController } from './ProductController';
+import { validateRequest } from '../../middlewares/errorHandler';
+import { createProductSchema, updateProductSchema } from '../../utils/validation';
 
 const router = Router();
 
@@ -31,7 +33,7 @@ router.get('/category/:category', productController.getByCategory);
  * @body    { name, description, price, category, stock, image, sku }
  * @access  Private (Admin)
  */
-router.post('/', authMiddleware('admin'), productController.create);
+router.post('/', authMiddleware('admin'), validateRequest(createProductSchema), productController.create);
 
 /**
  * @route   PUT /api/products/:id
@@ -39,7 +41,7 @@ router.post('/', authMiddleware('admin'), productController.create);
  * @body    { name, description, price, category, stock, image }
  * @access  Private (Admin)
  */
-router.put('/:id', authMiddleware('admin'), productController.update);
+router.put('/:id', authMiddleware('admin'), validateRequest(updateProductSchema), productController.update);
 
 /**
  * @route   DELETE /api/products/:id

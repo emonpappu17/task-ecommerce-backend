@@ -21,3 +21,16 @@ export const updateProfileSchema = z.object({
     country: z.string().optional(),
     zipCode: z.string().optional(),
 });
+
+// Product Schemas
+export const createProductSchema = z.object({
+    name: z.string().min(2, 'Product name is required').max(200),
+    description: z.string().min(10, 'Description must be at least 10 characters').max(2000),
+    price: z.number().positive('Price must be positive').min(0.01, 'Price must be at least 0.01'),
+    category: z.enum(['electronics', 'clothing', 'books', 'food', 'other']),
+    stock: z.number().int('Stock must be an integer').nonnegative('Stock cannot be negative'),
+    sku: z.string().optional(),
+    image: z.string().url('Invalid image URL').optional(),
+});
+
+export const updateProductSchema = createProductSchema.partial();
