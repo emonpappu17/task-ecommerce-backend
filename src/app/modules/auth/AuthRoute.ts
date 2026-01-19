@@ -1,6 +1,8 @@
 import { Router } from "express";
 import { authController } from "./AuthController";
 import { authMiddleware } from "../../middlewares/auth";
+import { validateRequest } from "../../middlewares/errorHandler";
+import { registerSchema } from "../../utils/validation";
 
 const router = Router();
 /**
@@ -10,7 +12,7 @@ const router = Router();
  * @access  Public
  */
 
-router.post('/register', authController.register);
+router.post('/register', validateRequest(registerSchema), authController.register);
 /**
  * @route   POST /api/auth/login
  * @desc    Login user

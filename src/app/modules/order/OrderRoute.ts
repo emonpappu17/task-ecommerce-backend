@@ -32,7 +32,7 @@ router.get('/user/my-orders', authMiddleware(), orderController.getUserOrders);
  * @desc    Get all orders (admin only)
  * @access  Private (Admin)
  */
-router.get('/', authMiddleware('user', 'admin'), orderController.getAll);
+router.get('/', authMiddleware('admin'), orderController.getAll);
 
 /**
  * @route   POST /api/orders/payment/initiate
@@ -54,7 +54,7 @@ router.post(
  */
 router.put(
     '/:id/status',
-    authMiddleware('user', 'admin'),
+    authMiddleware('admin'),
     orderController.updateStatus
 );
 
