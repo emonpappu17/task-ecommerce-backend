@@ -11,3 +11,4 @@ yarn-error.log*
 *.iml
 .env.local
 .env.*.local
+.vercel
