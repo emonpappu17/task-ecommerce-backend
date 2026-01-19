@@ -34,3 +34,21 @@ export const createProductSchema = z.object({
 });
 
 export const updateProductSchema = createProductSchema.partial();
+
+// Order Schemas
+export const createOrderSchema = z.object({
+    items: z.array(
+        z.object({
+            productId: z.string().min(1, 'Product ID is required'),
+            quantity: z.number().int('Quantity must be an integer').positive('Quantity must be positive'),
+        })
+    ).min(1, 'Order must contain at least one item'),
+});
+
+export const updateOrderStatusSchema = z.object({
+    status: z.enum(['pending', 'paid', 'failed', 'cancelled', 'delivered']),
+});
+
+export const initiatePaymentSchema = z.object({
+    orderId: z.string().min(1, 'Order ID is required'),
+});

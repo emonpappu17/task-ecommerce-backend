@@ -1,6 +1,8 @@
 import { Router } from "express";
 import { authMiddleware } from "../../middlewares/auth";
 import { orderController } from "./OrderController";
+import { validateRequest } from "../../middlewares/errorHandler";
+import { createOrderSchema, initiatePaymentSchema, updateOrderStatusSchema } from "../../utils/validation";
 
 const router = Router();
 
@@ -10,7 +12,12 @@ const router = Router();
  * @body    { items: [{ productId, quantity }] }
  * @access  Private
  */
-router.post('/', authMiddleware('user'), orderController.create);
+router.post(
+    '/',
+    authMiddleware('user'),
+    validateRequest(createOrderSchema),
+    orderController.create
+);
 
 /**
  * @route   GET /api/orders/:id
@@ -43,6 +50,7 @@ router.get('/', authMiddleware('admin'), orderController.getAll);
 router.post(
     '/payment/initiate',
     authMiddleware(),
+    validateRequest(initiatePaymentSchema),
     orderController.initiatePayment
 );
 
@@ -55,6 +63,7 @@ router.post(
 router.put(
     '/:id/status',
     authMiddleware('admin'),
+    validateRequest(updateOrderStatusSchema),
     orderController.updateStatus
 );
 
