@@ -2,7 +2,7 @@ import { Router } from "express";
 import { authController } from "./AuthController";
 import { authMiddleware } from "../../middlewares/auth";
 import { validateRequest } from "../../middlewares/errorHandler";
-import { registerSchema } from "../../utils/validation";
+import { loginSchema, registerSchema, updateProfileSchema } from "../../utils/validation";
 
 const router = Router();
 /**
@@ -20,7 +20,7 @@ router.post('/register', validateRequest(registerSchema), authController.registe
  * @access  Public
  */
 
-router.post('/login', authController.login);
+router.post('/login', validateRequest(loginSchema), authController.login);
 /**
  * @route   GET /api/auth/profile
  * @desc    Get logged-in user profile
@@ -35,6 +35,6 @@ router.get('/profile', authMiddleware(), authController.getProfile);
  * @body    { name, phone, address, city, country, zipCode }
  * @access  Private
  */
-router.put('/profile', authMiddleware(), authController.updateProfile);
+router.put('/profile', authMiddleware(), validateRequest(updateProfileSchema), authController.updateProfile);
 
 export default router;
