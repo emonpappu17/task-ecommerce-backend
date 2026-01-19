@@ -52,3 +52,17 @@ export const updateOrderStatusSchema = z.object({
 export const initiatePaymentSchema = z.object({
     orderId: z.string().min(1, 'Order ID is required'),
 });
+
+
+// Payment Schemas
+export const checkoutSchema = z.object({
+    userId: z.string().min(1, 'User ID is required'),
+    items: z.array(
+        z.object({
+            name: z.string().min(1, 'Item name is required'),
+            price: z.number().positive('Price must be positive'),
+            quantity: z.number().int('Quantity must be an integer').positive('Quantity must be positive'),
+            image: z.string().optional(),
+        })
+    ).min(1, 'Cart must contain at least one item'),
+});
